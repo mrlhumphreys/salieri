@@ -20,15 +20,15 @@ impl Clone for GameState {
 }
 
 impl GameState {
-    // pub fn winner(&self) -> Option<i8> {
-    //     if self.possible_moves_for_player(1).is_empty() {
-    //         Some(2)
-    //     } else if self.possible_moves_for_player(2).is_empty() {
-    //         Some(1)
-    //     } else {
-    //         None
-    //     }
-    // }
+    pub fn winner(&self) -> Option<i8> {
+        if self.possible_moves_for_player(1).is_empty() {
+            Some(2)
+        } else if self.possible_moves_for_player(2).is_empty() {
+            Some(1)
+        } else {
+            None
+        }
+    }
 
     pub fn possible_moves(&self) -> Vec<Move> {
         self.possible_moves_for_player(self.current_player_number)
@@ -676,19 +676,19 @@ mod tests {
         }
     }
 
-    // #[test]
-    // fn winner_none_test() {
-    //     let encoded = String::from("W:W1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:B31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50");
-    //     let game_state = parse(&encoded).unwrap();
-    //     assert_eq!(None, game_state.winner());
-    // }
+    #[test]
+    fn winner_none_test() {
+        let encoded = String::from("W:W1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:B31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50");
+        let game_state = parse(&encoded).unwrap();
+        assert_eq!(None, game_state.winner());
+    }
 
-    // #[test]
-    // fn winner_some_test() {
-    //     let encoded = String::from("W:W1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:B");
-    //     let game_state = parse(&encoded).unwrap();
-    //     assert_eq!(Some(1), game_state.winner());
-    // }
+    #[test]
+    fn winner_some_test() {
+        let encoded = String::from("W:W1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:B");
+        let game_state = parse(&encoded).unwrap();
+        assert_eq!(Some(1), game_state.winner());
+    }
 
     #[test]
     fn possible_moves_test() {

@@ -130,6 +130,7 @@ async fn post_game_algorithm_move(info: web::Path<(String, String)>, req_body: S
         "international_draughts" => {
             match algorithm.as_str() {
                 "minimax" => international_draughts_controller::minimax(&req_body),
+                "mcts" => international_draughts_controller::mcts(&req_body),
                 _ => return HttpResponse::UnprocessableEntity().body("422 Unprocessable Entity\n")
             }
         },
