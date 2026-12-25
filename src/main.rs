@@ -525,7 +525,7 @@ mod tests {
     // international draughts with valid params
     #[actix_rt::test]
     async fn test_international_draughts_status_with_valid_params() {
-        let game_state = String::from("W:W1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:B31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50");
+        let game_state = String::from("W:B1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:W31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50");
         let app = test::init_service(App::new().route("/api/v0/{game_type}", web::post().to(post_game_move))).await;
         let req = test::TestRequest::post()
             .insert_header(ContentType::plaintext())
@@ -538,7 +538,7 @@ mod tests {
 
     #[actix_rt::test]
     async fn test_international_draughts_body_with_valid_params() {
-        let game_state = String::from("W:W1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:B31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50");
+        let game_state = String::from("W:B1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:W31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50");
         let app = test::init_service(App::new().route("/api/v0/{game_type}", web::post().to(post_game_move))).await;
         let req = test::TestRequest::post()
             .insert_header(ContentType::plaintext())
@@ -546,7 +546,7 @@ mod tests {
             .set_payload(game_state)
             .to_request();
         let res = test::call_and_read_body(&app, req).await;
-        assert_eq!(res, Bytes::from_static(b"20-24\n"));
+        assert_eq!(res, Bytes::from_static(b"31-27\n"));
     }
 
     // international draughts with invalid params

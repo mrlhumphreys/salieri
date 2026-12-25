@@ -88,19 +88,19 @@ mod tests {
 
     #[test]
     fn minimax_valid_test() {
-       let game_state = String::from("W:W1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:B31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50");
+       let game_state = String::from("W:B1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:W31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50");
        let result = minimax(&game_state);
 
        assert_eq!(result.status(), 200);
        match result.into_body().try_into_bytes() {
-          Ok(bytes) => assert_eq!(bytes, "20-24\n"),
+          Ok(bytes) => assert_eq!(bytes, "31-27\n"),
           Err(_) => assert!(false, "unexpected body")
        };
     }
 
     #[test]
     fn minimax_invalid_game_state_test() {
-        let game_state = String::from("X:W1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:B31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50");
+        let game_state = String::from("X:B1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:W31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50");
         let result = minimax(&game_state);
 
         assert_eq!(result.status(), 422);
@@ -112,7 +112,7 @@ mod tests {
 
     #[test]
     fn minimax_no_moves_test() {
-        let game_state = String::from("W:W:B31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50");
+        let game_state = String::from("W:B1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:W");
         let result = minimax(&game_state);
 
         assert_eq!(result.status(), 422);
@@ -124,19 +124,19 @@ mod tests {
 
     #[test]
     fn mcts_valid_test() {
-        let game_state = String::from("W:W1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:B31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50");
+        let game_state = String::from("W:B1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:W31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50");
         let result = mcts(&game_state);
 
         assert_eq!(result.status(), 200);
         match result.into_body().try_into_bytes() {
-           Ok(bytes) => assert_eq!(bytes, "16-21\n"),
+           Ok(bytes) => assert_eq!(bytes, "35-30\n"),
            Err(_) => assert!(false, "unexpected body")
         };
     }
 
     #[test]
     fn mcts_invalid_game_state_test() {
-        let game_state = String::from("X:W1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:B31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50");
+        let game_state = String::from("X:B1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:W31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50");
         let result = mcts(&game_state);
 
         assert_eq!(result.status(), 422);

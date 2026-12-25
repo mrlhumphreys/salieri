@@ -178,7 +178,7 @@ mod tests {
 
     #[test]
     fn evaluate_test() {
-        let encoded = String::from("W:W1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:B31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50");
+        let encoded = String::from("W:B1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:W31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50");
         let mut game_state = international_draughts::state::game_state::parse(&encoded).unwrap();
 
         match evaluate(&mut game_state, 4, std::i32::MIN, std::i32::MAX, false) {
@@ -189,7 +189,7 @@ mod tests {
 
     #[test]
     fn recommended_move_test() {
-       let encoded = String::from("W:W1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:B31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50");
+       let encoded = String::from("W:B1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:W31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50");
        let game_state = international_draughts::state::game_state::parse(&encoded).unwrap();
        let mov = recommended_move(game_state, 5);
 

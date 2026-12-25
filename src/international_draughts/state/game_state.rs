@@ -222,19 +222,21 @@ impl GameState {
     }
 }
 
-// W:W1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:B31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50
-// 1,2,3,4,5 -> light pieces, light plays first
+// W:B1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:W31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50
+// 1 is top left corner from light point of view
+// 1-20 -> dark pieces
+// 31-50 -> light pieces, light plays first
 //     0 1 2 3 4 5 6 7 8 9
-// 0:   50  49  48  47  46 :9
-// 1: 45  44  43  42  41   :8
-// 2:   40  39  38  37  36 :7
-// 3: 35  34  33  32  31   :6
-// 4:   30  29  28  27  26 :5
-// 5: 25  24  23  22  21   :4
-// 6:   20  19  18  17  16 :3
-// 7: 15  14  13  12  11   :2
-// 8:   10  09  08  07  06 :1
-// 9: 05  04  03  02  01   :0
+// 0:   01  02  03  04  05 :9
+// 1: 06  07  08  09  10   :8
+// 2:   11  12  13  14  15 :7
+// 3: 16  17  18  19  20   :6
+// 4:   21  22  23  24  25 :5
+// 5: 26  27  28  29  30   :4
+// 6:   31  32  33  34  35 :3
+// 7: 36  37  38  39  40   :2
+// 8:   41  42  43  44  45 :1
+// 9: 46  47  48  49  50   :0
 //     9 8 7 6 5 4 3 2 1 0
 pub fn parse(encoded: &String) -> Result<GameState, &'static str> {
     let mut read_player = true;
@@ -374,13 +376,13 @@ pub fn parse(encoded: &String) -> Result<GameState, &'static str> {
                    current_player_number = 1;
                 } else {
                     read_white_pieces = true;
+                    read_black_pieces = false;
                 }
             },
             'B' => {
                 if read_player {
                     current_player_number = 2;
                 } else {
-                    read_white_pieces = false;
                     read_black_pieces = true;
                 }
             },
@@ -528,7 +530,7 @@ mod tests {
 
     #[test]
     fn parse_test() {
-        let encoded = String::from("W:W1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:B31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50");
+        let encoded = String::from("W:B1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:W31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50");
         let result = parse(&encoded).unwrap();
         assert_eq!(result.current_player_number, 1);
         let expected = vec![
@@ -658,7 +660,7 @@ mod tests {
 
     #[test]
     fn parsing_example_b() {
-        let encoded = String::from("B:W1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,25:B31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50");
+        let encoded = String::from("B:B1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,25:W31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50");
         let result = parse(&encoded);
         match result {
             Err(e) => assert!(false, "{}", e),
@@ -668,7 +670,7 @@ mod tests {
 
     #[test]
     fn parsing_invalid() {
-        let encoded = String::from("X:W1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:B31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50");
+        let encoded = String::from("X:B1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:W31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50");
         let result = parse(&encoded);
         match result {
             Ok(_) => assert!(false, "Expected Error"),
@@ -678,21 +680,21 @@ mod tests {
 
     #[test]
     fn winner_none_test() {
-        let encoded = String::from("W:W1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:B31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50");
+        let encoded = String::from("W:B1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:W31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50");
         let game_state = parse(&encoded).unwrap();
         assert_eq!(None, game_state.winner());
     }
 
     #[test]
     fn winner_some_test() {
-        let encoded = String::from("W:W1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:B");
+        let encoded = String::from("W:B:W31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50");
         let game_state = parse(&encoded).unwrap();
         assert_eq!(Some(1), game_state.winner());
     }
 
     #[test]
     fn possible_moves_test() {
-        let encoded = String::from("W:W1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:B31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50");
+        let encoded = String::from("W:B1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:W31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50");
         let game_state = parse(&encoded).unwrap();
         let result = game_state.possible_moves();
         assert_eq!(result.len(), 9);
@@ -736,7 +738,7 @@ mod tests {
 
     #[test]
     fn possible_moves_for_player_test() {
-        let encoded = String::from("W:W1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:B31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50");
+        let encoded = String::from("W:B1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:W31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50");
         let game_state = parse(&encoded).unwrap();
         let result = game_state.possible_moves_for_player(2);
         assert_eq!(result.len(), 9);
@@ -780,7 +782,7 @@ mod tests {
 
     #[test]
     fn possible_moves_compulsory_capture_test() {
-        let encoded = String::from("W:W24:B29");
+        let encoded = String::from("W:W27:B22");
         let game_state = parse(&encoded).unwrap();
         let result = game_state.possible_moves_for_player(1);
         assert_eq!(result.len(), 1);
@@ -792,7 +794,7 @@ mod tests {
 
     #[test]
     fn possible_moves_flying_kings_test() {
-        let encoded = String::from("W:WK23:B34,28,32,19");
+        let encoded = String::from("W:WK28:B32,33,39,17");
         let game_state = parse(&encoded).unwrap();
         let result = game_state.possible_moves_for_player(1);
 
@@ -821,7 +823,7 @@ mod tests {
 
     #[test]
     fn possible_moves_no_jumps_over_same_piece_twice_test() {
-        let encoded = String::from("W:WK23:B28,31,21");
+        let encoded = String::from("W:WK28:B23,20,30");
         let game_state = parse(&encoded).unwrap();
         let result = game_state.possible_moves_for_player(1);
 
@@ -846,7 +848,7 @@ mod tests {
 
     #[test]
     fn possible_moves_maximum_captures_test() {
-        let encoded = String::from("W:W23:B28,29,37");
+        let encoded = String::from("W:W28:B22,23,14");
         let game_state = parse(&encoded).unwrap();
         let result = game_state.possible_moves_for_player(1);
 
@@ -1141,7 +1143,7 @@ mod tests {
 
     #[test]
     fn perform_move_test() {
-        let encoded = String::from("W:W17:B34");
+        let encoded = String::from("W:B17:W34");
         let mut game_state = parse(&encoded).unwrap();
         let mov = Move {
             kind: MoveKind::Mov,
@@ -1166,7 +1168,7 @@ mod tests {
 
     #[test]
     fn perform_move_with_promote() {
-        let encoded = String::from("B:W41,42,43,44,45:B6,7,8,9,10");
+        let encoded = String::from("B:B41,42,43,44,45:W6,7,8,9,10");
         let mut game_state = parse(&encoded).unwrap();
         let mov = Move {
             kind: MoveKind::Mov,
@@ -1186,7 +1188,7 @@ mod tests {
 
     #[test]
     fn perform_move_skip_promote_if_passing_through_promotion_row_test() {
-        let encoded = String::from("B:W39:B43,42");
+        let encoded = String::from("B:B39:W43,42");
         let mut game_state = parse(&encoded).unwrap();
         let mov = Move {
             kind: MoveKind::Mov,
@@ -1205,7 +1207,7 @@ mod tests {
 
     #[test]
     fn perform_undo() {
-        let encoded = String::from("B:W42,43,44,45,47:BK4,6,7,8,9");
+        let encoded = String::from("B:B42,43,44,45,47:WK4,6,7,8,9");
         let mut game_state = parse(&encoded).unwrap();
         let mov = Move {
             kind: MoveKind::Mov,
@@ -1228,7 +1230,7 @@ mod tests {
 
     #[test]
     fn perform_undo_with_demote() {
-        let encoded = String::from("B:W42,43,44,45,47:BK4,6,7,8,9");
+        let encoded = String::from("B:B42,43,44,45,47:WK4,6,7,8,9");
         let mut game_state = parse(&encoded).unwrap();
         let mov = Move {
             kind: MoveKind::Mov,

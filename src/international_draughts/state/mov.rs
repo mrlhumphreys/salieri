@@ -83,7 +83,7 @@ mod tests {
             to: vec![(5, 6)]
         };
         let result = mov.format();
-        assert_eq!(result, "12-18");
+        assert_eq!(result, "39-33");
     }
 
     #[test]
@@ -95,6 +95,6 @@ mod tests {
             to: vec![(4, 5), (6, 3), (4, 1)]
         };
         let result = mov.format();
-        assert_eq!(result, "12x23x32x43");
+        assert_eq!(result, "39x28x19x8");
     }
 }

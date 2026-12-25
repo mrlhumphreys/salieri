@@ -196,7 +196,7 @@ mod tests {
 
     #[test]
     fn recommended_move_test() {
-        let game_state = game_state::parse(&String::from("W:W1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:B31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50")).unwrap();
+        let game_state = game_state::parse(&String::from("W:B1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:W31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50")).unwrap();
        let simulation_count: i16 = 10;
        let max_simulation_depth: i16 = 30;
 
@@ -211,7 +211,7 @@ mod tests {
 
     #[test]
     fn selection_test() {
-        let child_node_a_state = game_state::parse(&String::from("W:W1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,19,20,23:B31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50")).unwrap();
+        let child_node_a_state = game_state::parse(&String::from("W:B1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,19,20,23:W31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50")).unwrap();
         let mov_a = Move {
             kind: MoveKind::Mov,
             from: (5, 6),
@@ -228,7 +228,7 @@ mod tests {
             simulations: 10
         };
 
-        let child_node_b_state = game_state::parse(&String::from("W:W1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,19,20,22:B31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50")).unwrap();
+        let child_node_b_state = game_state::parse(&String::from("W:B1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,19,20,22:W31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50")).unwrap();
         let mov_b = Move {
             kind: MoveKind::Mov,
             from: (5, 6),
@@ -245,7 +245,7 @@ mod tests {
             simulations: 30
         };
 
-        let parent_node_state = game_state::parse(&String::from("W:W1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:B31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50")).unwrap();
+        let parent_node_state = game_state::parse(&String::from("W:B1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:W31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50")).unwrap();
 
         let parent_node = Node {
             id: 1,
@@ -268,7 +268,7 @@ mod tests {
 
     #[test]
     fn upper_confidence_bound_test() {
-        let node_state = game_state::parse(&String::from("W:W1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,19,20,23:B31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50")).unwrap();
+        let node_state = game_state::parse(&String::from("W:B1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,19,20,23:W31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50")).unwrap();
         let mov = Move {
             kind: MoveKind::Mov,
             from: (5, 6),
@@ -285,7 +285,7 @@ mod tests {
             simulations: 21
         };
 
-        let parent_node_state = game_state::parse(&String::from("W:W1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:B31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50")).unwrap();
+        let parent_node_state = game_state::parse(&String::from("W:B1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:W31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50")).unwrap();
 
         let parent_node = Node {
             id: 1,
@@ -303,7 +303,7 @@ mod tests {
 
     #[test]
     fn expansion_test() {
-        let node_state = game_state::parse(&String::from("W:W1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:B31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50")).unwrap();
+        let node_state = game_state::parse(&String::from("W:B1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:W31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50")).unwrap();
         let node = Node {
             id: 1,
             parent_id: None,
@@ -325,7 +325,7 @@ mod tests {
 
     #[test]
     fn simulate_test() {
-        let node_state = game_state::parse(&String::from("W:W1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:B31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50")).unwrap();
+        let node_state = game_state::parse(&String::from("W:B1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:W31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50")).unwrap();
         let node = Node {
             id: 1,
             parent_id: None,
@@ -345,7 +345,7 @@ mod tests {
 
     #[test]
     fn backpropagation_test() {
-        let node_state = game_state::parse(&String::from("W:W1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,19,20,23:B31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50")).unwrap();
+        let node_state = game_state::parse(&String::from("W:B1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,19,20,23:W31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50")).unwrap();
         let mov = Move {
             kind: MoveKind::Mov,
             from: (5, 6),
@@ -362,7 +362,7 @@ mod tests {
             simulations: 21
         };
 
-        let parent_node_state = game_state::parse(&String::from("W:W1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:B31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50")).unwrap();
+        let parent_node_state = game_state::parse(&String::from("W:B1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:W31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50")).unwrap();
 
         let parent_node = Node {
             id: 1,
