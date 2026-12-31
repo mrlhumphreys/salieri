@@ -4,12 +4,12 @@ use actix_web::HttpResponse;
 
 use super::international_draughts;
 
-// pub fn opening(game_data: &String) -> HttpResponse {
-//     match international_draughts::openings::recommended_move(game_data) {
-//         Some(m) => HttpResponse::Ok().body(format!("{}\n", m)),
-//         None => HttpResponse::UnprocessableEntity().body("422 Unprocessable Entity\n")
-//     }
-// }
+pub fn opening(game_data: &String) -> HttpResponse {
+    match international_draughts::openings::recommended_move(game_data) {
+        Some(m) => HttpResponse::Ok().body(format!("{}\n", m)),
+        None => HttpResponse::UnprocessableEntity().body("422 Unprocessable Entity\n")
+    }
+}
 
 pub fn minimax(game_data: &String) -> HttpResponse {
     let game_state = match international_draughts::state::game_state::parse(game_data) {
@@ -62,29 +62,29 @@ mod tests {
     use super::*;
     use actix_web::body::MessageBody;
 
-    // #[test]
-    // fn opening_valid_test() {
-    //     let game_state = String::from("W:W1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:B31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50");
-    //     let result = opening(&game_state);
+    #[test]
+    fn opening_valid_test() {
+        let game_state = String::from("W:B1,2,3,4,5,6,7,8,9,11,12,13,15,16,17,18,19,20,23:W31,32,33,34,35,36,37,38,39,40,42,43,44,45,46,47,48,49,50");
+        let result = opening(&game_state);
 
-    //     assert_eq!(result.status(), 200);
-    //     match result.into_body().try_into_bytes() {
-    //        Ok(bytes) => assert_eq!(bytes, "8-11\n"),
-    //        Err(_) => assert!(false, "unexpected body")
-    //     };
-    // }
+        assert_eq!(result.status(), 200);
+        match result.into_body().try_into_bytes() {
+           Ok(bytes) => assert_eq!(bytes, "33-28\n"),
+           Err(_) => assert!(false, "unexpected body")
+        };
+    }
 
-    // #[test]
-    // fn opening_no_moves_test() {
-    //     let game_state = String::from("W:W:B31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50");
-    //     let result = opening(&game_state);
+    #[test]
+    fn opening_no_moves_test() {
+        let game_state = String::from("B:B1,2,3,4,5,6,7,8,9,11,12,13,15,16,17,18,19,20,23:W28,31,32,34,35,36,37,38,39,40,42,43,44,45,46,47,48,49,50");
+        let result = opening(&game_state);
 
-    //     assert_eq!(result.status(), 422);
-    //     match result.into_body().try_into_bytes() {
-    //        Ok(bytes) => assert_eq!(bytes, "422 Unprocessable Entity\n"),
-    //        Err(_) => assert!(false, "unexpected body")
-    //     };
-    // }
+        assert_eq!(result.status(), 422);
+        match result.into_body().try_into_bytes() {
+           Ok(bytes) => assert_eq!(bytes, "422 Unprocessable Entity\n"),
+           Err(_) => assert!(false, "unexpected body")
+        };
+    }
 
     #[test]
     fn minimax_valid_test() {

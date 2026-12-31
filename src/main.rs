@@ -69,7 +69,10 @@ async fn post_game_move(info: web::Path<String>, req_body: String) -> impl Respo
             }
         },
         "international_draughts" => {
-            international_draughts_controller::minimax(&req_body)
+            match international_draughts::openings::recommended_move(&req_body) {
+                Some(m) => HttpResponse::Ok().body(format!("{}\n", m)),
+                None => international_draughts_controller::minimax(&req_body)
+            }
         },
         _ => return HttpResponse::UnprocessableEntity().body("422 Unprocessable Entity\n")
     }
@@ -129,6 +132,7 @@ async fn post_game_algorithm_move(info: web::Path<(String, String)>, req_body: S
         },
         "international_draughts" => {
             match algorithm.as_str() {
+                "openings_db" => international_draughts_controller::opening(&req_body),
                 "minimax" => international_draughts_controller::minimax(&req_body),
                 "mcts" => international_draughts_controller::mcts(&req_body),
                 _ => return HttpResponse::UnprocessableEntity().body("422 Unprocessable Entity\n")
@@ -538,7 +542,7 @@ mod tests {
 
     #[actix_rt::test]
     async fn test_international_draughts_body_with_valid_params() {
-        let game_state = String::from("W:B1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:W31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50");
+        let game_state = String::from("W:B1,2,3,4,5,6,7,8,9,11,12,13,15,16,17,18,19,20,23:W31,32,33,34,35,36,37,38,39,40,42,43,44,45,46,47,48,49,50");
         let app = test::init_service(App::new().route("/api/v0/{game_type}", web::post().to(post_game_move))).await;
         let req = test::TestRequest::post()
             .insert_header(ContentType::plaintext())
@@ -546,7 +550,7 @@ mod tests {
             .set_payload(game_state)
             .to_request();
         let res = test::call_and_read_body(&app, req).await;
-        assert_eq!(res, Bytes::from_static(b"31-27\n"));
+        assert_eq!(res, Bytes::from_static(b"33-28\n"));
     }
 
     // international draughts with invalid params
